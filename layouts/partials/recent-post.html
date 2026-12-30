@@ -1,96 +1,204 @@
-
 <section class="section-block posts-block">
   <div class="section-heading">
     <h2 class="recent">Posts</h2>
   </div>
 
-  <div class="posts-list">
-    {{ with .Site.GetPage "/posts" }}
-      {{ range first 8 (where .Pages ".Params.private" "!=" true).ByLastmod.Reverse }}
-        {{ $isUpdated := ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}
-        {{ $cover := .Resources.GetMatch "image.jpg" }}
+  <style>
+    .posts-block .blog-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      list-style-type: none;
+      padding: unset;
+      margin: 0;
+    }
 
-        <article class="post">
+    .posts-block .blog-entry {
+      border-bottom: 1px dashed var(--blockquote-color);
+      display: flex;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
 
-     {{ $page := . }}
-{{ $preview := false }}
+    .posts-block .blog-entry:last-child {
+      border-bottom: 0;
+    }
 
-{{ if eq $page.Type "gallery" }}
-  {{ $preview = $page.Resources.GetMatch "image.jpg" }}
+    .posts-block .blog-date {
+      flex: 0 0 130px;
+    }
 
-{{ else if and (eq $page.Type "posts") $page.Params.imagepreview }}
-  {{ with $page.Params.previewimage }}
-    {{ $preview = $page.Resources.GetMatch . }}
-  {{ else }}
-    {{ $images := $page.Resources.ByType "image" }}
-    {{ if gt (len $images) 0 }}
-      {{ $preview = index $images 0 }}
-    {{ end }}
-  {{ end }}
-{{ end }}
+    .posts-block .blog-content {
+      flex: 1;
+      min-width: 0;
+    }
 
+    .posts-block .blog-title {
+      font-family: var(--font-main);
+      font-size: 1em;
+      font-weight: var(--main-font-wt);
+    }
 
-          <span class="post-date">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">
-              {{ .Date.Format (default "02 Jan, 2006" .Site.Params.dateFormat) }}
-            </time>
+    .posts-block .blog-summary {
+      color: var(--text-color);
+      margin-top: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .posts-block .blog-taxonomies {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .posts-block .blog-categories,
+    .posts-block .blog-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .posts-block .blog-category {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      background-color: var(--link-color);
+      color: var(--text-color);
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    .posts-block .blog-category:hover {
+      color: var(--text-color);
+    }
+
+    .posts-block .blog-tag {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      border: 1px solid var(--yellow);
+      border-radius: 3px;
+      background-color: var(--highlight-color);
+      color: var(--yellow);
+      font-size: 0.68rem;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    .posts-block .blog-tag:hover {
+      background-color: var(--yellow);
+      color: var(--background-color);
+    }
+
+    @media (max-width: 600px) {
+      .posts-block .blog-entry {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .posts-block .blog-date {
+        flex: unset;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+
+  {{ with .Site.GetPage "/posts" }}
+    {{ $posts := first 8 (where .Pages ".Params.private" "!=" true).ByLastmod.Reverse }}
+    <div class="blog-feed">
+      {{ range $posts }}
+        {{ $page := . }}
+
+        {{/* Resolve preview images: gallery cover, frontmatter previewimage, or page image resources */}}
+        {{ $thumbs := slice }}
+        {{ if eq $page.Type "gallery" }}
+          {{ with $page.Resources.GetMatch "image.jpg" }}
+            {{ $thumbs = $thumbs | append (.Fill "300x300") }}
+          {{ end }}
+        {{ else if and (eq $page.Type "posts") $page.Params.imagepreview }}
+          {{ with $page.Params.previewimage }}
+            {{ with $page.Resources.GetMatch . }}
+              {{ $thumbs = $thumbs | append (.Fill "300x300") }}
+            {{ else }}
+              {{ $thumbs = $thumbs | append (dict "url" (. | relURL)) }}
+            {{ end }}
+          {{ else }}
+            {{ range first 4 ($page.Resources.ByType "image") }}
+              {{ $thumbs = $thumbs | append (.Fill "300x300") }}
+            {{ end }}
+          {{ end }}
+        {{ else }}
+          {{ range first 4 ($page.Resources.ByType "image") }}
+            {{ $thumbs = $thumbs | append (.Fill "300x300") }}
+          {{ end }}
+        {{ end }}
+
+        <article class="blog-entry">
+          <span class="blog-date">
+            <i>
+              <time datetime="{{ .Date.Format "2006-01-02" }}">
+                {{ .Date.Format (default "02 Jan, 2006" $.Site.Params.dateFormat) }}
+              </time>
+            </i>
           </span>
 
-          <a href="{{ .RelPermalink }}" title="{{ .Title }}" class="post-title">
-            {{ .Title }}
-          </a>
-{{ $page := . }}
-{{ $preview := "" }}
+          <div class="blog-content">
+            <a class="blog-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
 
-{{ if eq $page.Type "gallery" }}
+            {{ if or (.GetTerms "categories") (.GetTerms "tags") }}
+              <div class="blog-taxonomies">
+                {{ with .GetTerms "categories" }}
+                  <div class="blog-categories">
+                    {{ range . }}
+                      <a class="blog-category" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+                    {{ end }}
+                  </div>
+                {{ end }}
 
-  {{ with $page.Resources.GetMatch "image.jpg" }}
-    {{ $preview = .RelPermalink }}
-  {{ end }}
+                {{ with .GetTerms "tags" }}
+                  <div class="blog-tags">
+                    {{ range . }}
+                      <a class="blog-tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+                    {{ end }}
+                  </div>
+                {{ end }}
+              </div>
+            {{ end }}
 
-{{ else if and (eq $page.Type "posts") $page.Params.imagepreview }}
-
-  {{ with $page.Params.previewimage }}
-    {{ $preview = . }}
-  {{ end }}
-
-{{ end }}
-
-{{ if $preview }}
-  <a href="{{ $page.RelPermalink }}" title="{{ $page.Title }}" class="post-image">
-    <img src="{{ $preview }}" alt="{{ $page.Title }}" loading="lazy">
-  </a>
-{{ end }}
-          {{ with .Description }}
-            <div class="post-desc">
-              {{ . }}
-            </div>
-          {{ end }}
-{{ $cover := .Resources.GetMatch "image.jpg" }}
-          {{ if and (not $cover) (or (.GetTerms "categories") (.GetTerms "tags")) }}
-            <div class="post-taxonomies">
-              {{ with .GetTerms "categories" }}
-                <div class="post-categories">
-                  {{ range . }}
-                    <a class="post-category" href="{{ .RelPermalink }}">
-                      {{ .LinkTitle }}
-                    </a>
+            {{ if gt (len $thumbs) 0 }}
+              <div class="blog-image-strip">
+                {{ range $thumbs }}
+                  {{ $src := "" }}
+                  {{ if reflect.IsMap . }}
+                    {{ $src = .url }}
+                  {{ else }}
+                    {{ $src = .RelPermalink }}
                   {{ end }}
-                </div>
-              {{ end }}
+                  <a href="{{ $page.RelPermalink }}" class="blog-preview" title="{{ $page.Title }}">
+                    <img src="{{ $src }}" alt="{{ $page.Title }}" loading="lazy">
+                  </a>
+                {{ end }}
+              </div>
+            {{ end }}
 
-              {{ with .GetTerms "tags" }}
-                <div class="post-tags">
-                  {{ range . }}
-                    <a class="post-tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
-                  {{ end }}
-                </div>
-              {{ end }}
-            </div>
-          {{ end }}
-
+            {{ $summary := .Summary | plainify | htmlUnescape }}
+            {{ $words := split $summary " " }}
+            <p class="blog-summary">
+              {{- if gt (len $words) 50 -}}
+                {{ delimit (first 50 $words) " " }}...
+              {{- else -}}
+                {{ $summary }}
+              {{- end -}}
+            </p>
+          </div>
         </article>
+      {{ else }}
+        <p>No posts yet</p>
       {{ end }}
-    {{ end }}
-  </div>
+    </div>
+  {{ end }}
 </section>
