@@ -108,7 +108,7 @@
   </style>
 
   {{ with .Site.GetPage "/posts" }}
-    {{ $posts := first 8 (where .Pages ".Params.private" "!=" true).ByLastmod.Reverse }}
+    {{ $posts := first 4 (where .Pages ".Params.private" "!=" true).ByLastmod.Reverse }}
     <div class="blog-feed">
       {{ range $posts }}
         {{ $page := . }}
@@ -148,7 +148,7 @@
 
           <div class="blog-content">
             <a class="blog-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-
+            
             {{ if or (.GetTerms "categories") (.GetTerms "tags") }}
               <div class="blog-taxonomies">
                 {{ with .GetTerms "categories" }}

@@ -1,7 +1,7 @@
 +++
 title = "about"
 date = "2024-06-23T08:47:28+05:30"
-lastmod = "2026-10-18T01:45:00+05:30"
+lastmod = "2027-01-02T13:03:29+05:30"
 menu = "main"
 weight = 2
 +++
@@ -11,22 +11,18 @@ weight = 2
 </div>
 
 ### Who am I ? 
-I am Arjun. I am from Delhi but currently living in Bangalore for my first real job. Got an EPF and everything. I have forgotten my passions and delusions and surrendered myself to the big machine. I hope to slowly recover and bounce back. 
+I am Arjun. I am from Delhi but currently living in Bangalore for work. I do not work in tech. 
 
 I qualify for being a Chemical Engineer. <cul>Do not test me on that.</cul> 
-I blame this ineptitude on the system. (Actually, I think it was my fault but this is easier) I am yet to recceive my degree thanks to the institutional inefficencies of sarkari babus. 
+
 I’d appreciate if you read something. Even if you don’t, or if nobody ever does, this place shall continue to exist on principle.
-### What am I doing, NOW ?
 
-Started my first real job, leaving behind my passions and delusions. (06/26)
-
-<s>Enjoying my last few months as an untaxed liability on my parents. (Until 06/2026)</s>
 
 ### What I was doing, a while ago (for the record)
 
 As I used to write my about sections here, starting with the never changing prelude
-
-* **2026 (Q1,Q2) - I am 8 credits away from being a Chemical Engineer. <cul>Do not test me on that.</cul>
+* **2026 (H2)** - Adjusting to a life new city nearly 2000km away from home.
+* **2026 (H1)** - I am 8 credits away from being a Chemical Engineer. <cul>Do not test me on that.</cul>
 * **2025** - I am currently in that awkward phase in life where you've finished 3 years of college and are waiting for any opportunities that allow you to leave college on someones payroll. 
 * **2024** - I am currently in that awkward phase in life where you have finished two years in college and are trying to pivot yourself around a point to what you think is more feasible as a career option than whatever understanding of a career you had as a fresher/sophomore.
 * **2023** - I am currently in that awkward phase in life where you have spent about a year in college and haven’t entirely figured out what to do, are anxious about the direction you are taking. I am a student of Engineering.
@@ -41,9 +37,6 @@ The actual intro from back then found in a random backup:-->
 - It's [minimalist.](https://motherfuckingwebsite.com/) Or so it seems.
 - It's my medium of self expression on the web.
 - It's where I post my stuff, I don't have any social media accounts.
-
-### When did I fall down the slipperly slope of personal websites ? 
-During the COVID-19 pandemic, couretsy of a conservative american thinkpad wielding linux user. However, I made a blog for the first time in maybe 2016, but it never saw any posts. And probably made my first HTML pages back in 2014-15.
 
 More about this webpage [here](/meta)
 

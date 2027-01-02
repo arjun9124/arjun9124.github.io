@@ -1,7 +1,7 @@
 ﻿+++
 title = "Changelog"
 date = "2026-04-27T10:08:41+05:30"
-lastmod = "2026-11-09T19:55:32+05:30"
+lastmod = "2027-01-02T13:03:29+05:30"
 weight = 2000
 +++
 
@@ -11,6 +11,11 @@ weight = 2000
 
 <div class="chnglog">
 <!-- CHNG -->
+<p>
+<b> 2027-01-02 13:03 +05:30 - Back to lists</b>
+
+Removed the square frames, back to lists, and further simplified the layout. Removed a lot of BS from the about section.</p>
+
 <p>
 <b> 2026-11-09 19:55 +05:30 - Boxes</b>
 
